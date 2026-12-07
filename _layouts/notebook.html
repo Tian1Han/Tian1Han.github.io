@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% include base_path %}
+{% assign entries = site[page.collection_name] | where_exp: "item", "item.published != false" %}
+{% if page.collection_name == 'talks' %}{% assign entries = entries | sort: 'date' | reverse %}{% else %}{% assign entries = entries | sort: 'title' %}{% endif %}
+{% assign topics = entries | map: 'topic' | compact | uniq | sort %}
+<main id="main" class="notebook" data-notebook>
+  <header class="notebook-header">
+    <a class="notebook-back" href="{{ base_path }}/">Tian Yi / Notebook</a>
+    <p class="eyebrow">{{ page.kicker }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="notebook-intro">{{ page.description }}</p>
+  </header>
+  {{ content }}
+  <div class="notebook-tools" data-notebook-tools hidden>
+    <label class="notebook-search"><span>Search notes</span><input type="search" data-note-search placeholder="Search titles, topics, or keywords…" autocomplete="off" aria-controls="notebook-entries"></label>
+    {% if topics.size > 0 %}
+    <div class="topic-filters" role="group" aria-label="Filter by topic">
+      <button type="button" data-topic="" aria-pressed="true">All topics</button>
+      {% for topic in topics %}<button type="button" data-topic="{{ topic | escape }}" aria-pressed="false">{{ topic }}</button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <p class="notebook-count" data-note-count aria-live="polite">{{ entries.size }} {% if entries.size == 1 %}entry{% else %}entries{% endif %}</p>
+  <div class="notebook-entries" id="notebook-entries">
+    {% for post in entries %}
+    <article class="notebook-entry" data-note data-topic="{{ post.topic | escape }}" data-search="{{ post.title | escape }} {{ post.excerpt | strip_html | escape }} {{ post.tags | join: ' ' | escape }} {{ post.topic | escape }}">
+      <div class="notebook-entry__meta"><span>{{ post.topic | default: post.type | default: page.title }}</span>{% if page.examples %}<span>Template example</span>{% elsif post.date %}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time>{% endif %}</div>
+      <h2><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></h2>
+      <p>{{ post.excerpt | default: post.content | strip_html | truncate: 180 }}</p>
+      {% if post.tags.size > 0 %}<ul class="note-tags" aria-label="Keywords">{% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}</ul>{% endif %}
+      <a class="text-link" href="{{ base_path }}{{ post.url }}">Read {% if page.collection_name == 'talks' %}entry{% else %}note{% endif %}<span class="sr-only">: {{ post.title }}</span></a>
+    </article>
+    {% else %}<p>New notes will appear here as the notebook grows.</p>{% endfor %}
+  </div>
+  <p class="notebook-empty" data-note-empty hidden>No matching notes. Try another keyword or choose All topics.</p>
+</main>
+<script src="{{ base_path }}/assets/js/notebook.js" defer></script>

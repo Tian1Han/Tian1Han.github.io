@@ -1,3 +1,11 @@
+---
+title: "OpenFOAM installation"
+collection: learning
+topic: "Simulation"
+excerpt: "OpenFOAM 与 ThirdParty 的解压、安装及环境加载备忘。"
+tags: [OpenFOAM, CFD, Linux]
+---
+
 # ref: [Windows 环境安装部署 OpenFOAM-v2106 及 ParaView 保姆级教程--CSDN](https://blog.csdn.net/MartinLiu1998/article/details/149102279)
 
 ```

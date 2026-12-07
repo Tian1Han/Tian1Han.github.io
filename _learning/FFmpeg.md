@@ -1,3 +1,11 @@
+---
+title: "FFmpeg: from simulation frames to video"
+collection: learning
+topic: "Tools"
+excerpt: "用 FFmpeg 将仿真图片序列合成为视频，记录抽帧、裁剪、加速与压缩的常用命令。"
+tags: [FFmpeg, PowerShell, Visualization]
+---
+
 背景：
 我希望使用ffmpeg在power shell中将文件名为Vel0-Vel748制作成一个视频。
 这是该软件的版本信息：
